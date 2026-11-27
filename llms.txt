@@ -1,0 +1,43 @@
+# Carlos Barrios — QA Automation
+
+> QA Automation en banca desde 2022. Prueba APIs, valida datos en Oracle y PostgreSQL y deja la regresión automatizada en CI. Basado en Paraguay, trabaja remoto para Latam.
+
+## Perfil
+
+- **Nombre:** Carlos Barrios (usuario: rodascaar)
+- **Rol:** QA Automation Engineer / Analista QA
+- **Ubicación:** Paraguay
+- **Modalidad:** Remoto para Latinoamérica
+- **Experiencia:** más de 10 años en tecnología; QA bancario desde 2022 en Financiera Solar (2022–2024) y Banco Solar (2024–2025)
+- **Foco:** flujos de pago, APIs, validación de datos, regresión automatizada y trazabilidad
+
+## Stack
+
+- **Testing:** Postman, Cypress, Selenium, Pytest, Jest, QMetry
+- **Datos y señales:** Oracle, PostgreSQL, Grafana, logs
+- **Automatización y entrega:** Python, TypeScript, Go, Git, GitHub Actions, Docker
+- **Gestión:** Jira, Scrum
+
+## Qué hace
+
+Prueba el flujo de pago de punta a punta: pantalla, API y dato. Valida módulos bancarios en homologación (Caja, Cambios, Ahorros, SIPAP, SPI), revisa integraciones entre servicios y deja cada bug reproducible con evidencia.
+
+## Proyectos
+
+- [SIFEN Go](https://github.com/rodascaar/sifen-go-py): cliente Go para facturación electrónica de Paraguay, con pruebas.
+- [Blog](https://carlosbarrios.site.agentyx.site/): artículos sobre QA, IA local y código confiable.
+- [Carlos Vende](https://carlosvende.site.agentyx.site/): tienda online híbrida con pagos y WhatsApp.
+- [Revelarte.Studio](https://galeria.site.agentyx.site/): galería y e-commerce de fotografía en Astro.
+
+## Contacto
+
+- **Email:** carlosbarriosr@proton.me
+- **LinkedIn:** https://www.linkedin.com/in/rodascaar/
+- **GitHub:** https://github.com/rodascaar
+- **WhatsApp:** +595 991 760 305
+
+## Páginas
+
+- [CV y portafolio](https://rodascaar.github.io/rodascaar/)
+- [Preguntas frecuentes](https://rodascaar.github.io/rodascaar/#faq)
+- [Datos rápidos](https://rodascaar.github.io/rodascaar/#datos)

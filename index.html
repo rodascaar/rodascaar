@@ -34,34 +34,110 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "ProfilePage",
-      "mainEntity": {
-        "@type": "Person",
-        "name": "Carlos Barrios",
-        "alternateName": "rodascaar",
-        "jobTitle": "QA Automation Engineer",
-        "description": "QA en banca desde 2022 (Banco Solar, Financiera Solar). Testing de APIs, validación de datos SQL y regresión automatizada.",
-        "url": "https://rodascaar.github.io/rodascaar/",
-        "image": "https://rodascaar.github.io/rodascaar/og-image.jpg",
-        "email": "mailto:carlosbarriosr@proton.me",
-        "address": {"@type": "PostalAddress", "addressCountry": "PY"},
-        "hasOccupation": {
-          "@type": "Occupation",
-          "name": "QA Automation Engineer",
-          "occupationLocation": {"@type": "Country", "name": "Paraguay"}
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://rodascaar.github.io/rodascaar/#website",
+          "url": "https://rodascaar.github.io/rodascaar/",
+          "name": "Carlos Barrios — QA Automation",
+          "description": "CV y portafolio de Carlos Barrios, QA Automation en banca, APIs y datos.",
+          "inLanguage": "es",
+          "publisher": {"@id": "https://rodascaar.github.io/rodascaar/#person"}
         },
-        "knowsAbout": [
-          "QA Automation", "API Testing", "Postman", "Selenium", "Cypress",
-          "Pytest", "Jest", "Oracle Database", "PostgreSQL", "Grafana",
-          "Jira", "QMetry", "Scrum", "Git", "GitHub Actions", "Docker",
-          "Python", "TypeScript", "Go"
-        ],
-        "sameAs": [
-          "https://www.linkedin.com/in/rodascaar/",
-          "https://github.com/rodascaar",
-          "https://carlosbarrios.site.agentyx.site/"
-        ]
-      }
+        {
+          "@type": "ProfilePage",
+          "@id": "https://rodascaar.github.io/rodascaar/#profilepage",
+          "url": "https://rodascaar.github.io/rodascaar/",
+          "name": "Carlos Barrios | QA Automation en banca y APIs",
+          "inLanguage": "es",
+          "isPartOf": {"@id": "https://rodascaar.github.io/rodascaar/#website"},
+          "mainEntity": {"@id": "https://rodascaar.github.io/rodascaar/#person"},
+          "datePublished": "2025-06-19",
+          "dateModified": "2026-11-27"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://rodascaar.github.io/rodascaar/#person",
+          "name": "Carlos Barrios",
+          "alternateName": "rodascaar",
+          "jobTitle": "QA Automation Engineer",
+          "description": "QA en banca desde 2022 (Banco Solar, Financiera Solar). Testing de APIs, validación de datos SQL y regresión automatizada.",
+          "url": "https://rodascaar.github.io/rodascaar/",
+          "image": "https://rodascaar.github.io/rodascaar/og-image.jpg",
+          "email": "mailto:carlosbarriosr@proton.me",
+          "address": {"@type": "PostalAddress", "addressCountry": "PY"},
+          "hasOccupation": {
+            "@type": "Occupation",
+            "name": "QA Automation Engineer",
+            "occupationLocation": {"@type": "Country", "name": "Paraguay"}
+          },
+          "knowsAbout": [
+            "QA Automation", "API Testing", "Postman", "Selenium", "Cypress",
+            "Pytest", "Jest", "Oracle Database", "PostgreSQL", "Grafana",
+            "Jira", "QMetry", "Scrum", "Git", "GitHub Actions", "Docker",
+            "Python", "TypeScript", "Go"
+          ],
+          "sameAs": [
+            "https://www.linkedin.com/in/rodascaar/",
+            "https://github.com/rodascaar",
+            "https://carlosbarrios.site.agentyx.site/"
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://rodascaar.github.io/rodascaar/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "¿Quién es Carlos Barrios?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Carlos Barrios es un QA Automation paraguayo con más de 10 años en tecnología y experiencia en QA bancaria desde 2022, en Financiera Solar y Banco Solar. Prueba APIs, valida datos en Oracle y PostgreSQL y automatiza la regresión en CI."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Qué hace un QA Automation en banca?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Prueba el flujo de pago de punta a punta: pantalla, API y dato. Valida módulos bancarios en homologación, revisa integraciones entre servicios y deja casos y defectos trazados en Jira y QMetry."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Qué herramientas y tecnologías usa?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Postman para APIs; Cypress, Selenium, Pytest y Jest para automatización; Oracle y PostgreSQL para validar datos; Grafana y logs para diagnosticar; Jira, QMetry, Git, GitHub Actions y Docker para el flujo de trabajo. También programa en Python, TypeScript y Go."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Trabaja remoto?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Sí. Carlos Barrios está en Paraguay y trabaja remoto para equipos de Latinoamérica."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Cómo contactar a Carlos Barrios?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Por email a carlosbarriosr@proton.me, por LinkedIn en linkedin.com/in/rodascaar o por WhatsApp al +595 991 760 305."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Tiene disponibilidad para nuevos proyectos?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Sí, está abierto a oportunidades remotas de QA Automation, testing de APIs y automatización para equipos de Latinoamérica."
+              }
+            }
+          ]
+        }
+      ]
     }
     </script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -94,6 +170,7 @@
                 <li><a href="#experience">Experiencia</a></li>
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#projects">Casos</a></li>
+                <li><a href="#faq">FAQ</a></li>
                 <li><a href="#contact">Contacto</a></li>
             </ul>
         </nav>
@@ -375,6 +452,49 @@
                 </div>
             </div>
 
+            <!-- Datos rápidos (entidad para buscadores y LLM) -->
+            <div class="bento-cell cell-facts" id="datos">
+                <h2><i class="fas fa-id-card"></i> Datos rápidos</h2>
+                <dl class="facts-list">
+                    <div><dt>Nombre</dt><dd>Carlos Barrios</dd></div>
+                    <div><dt>Rol</dt><dd>QA Automation Engineer</dd></div>
+                    <div><dt>Ubicación</dt><dd>Paraguay · Remoto Latam</dd></div>
+                    <div><dt>Experiencia</dt><dd>+10 años en tecnología · QA bancario desde 2022</dd></div>
+                    <div><dt>Stack</dt><dd>Postman, Cypress, Selenium, Pytest, Oracle, PostgreSQL, GitHub Actions</dd></div>
+                    <div><dt>Disponible</dt><dd>Abierto a proyectos remotos en Latam</dd></div>
+                    <div><dt>Contacto</dt><dd><a href="mailto:carlosbarriosr@proton.me">carlosbarriosr@proton.me</a></dd></div>
+                </dl>
+            </div>
+
+            <!-- Preguntas frecuentes (GEO / featured snippets) -->
+            <div class="bento-cell cell-faq" id="faq">
+                <h2><i class="fas fa-circle-question"></i> Preguntas frecuentes</h2>
+                <details class="faq-item" open>
+                    <summary>¿Quién es Carlos Barrios?</summary>
+                    <p>Carlos Barrios es un QA Automation paraguayo con más de 10 años en tecnología y experiencia en QA bancaria desde 2022, en Financiera Solar y Banco Solar. Prueba APIs, valida datos en Oracle y PostgreSQL y automatiza la regresión en CI.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>¿Qué hace un QA Automation en banca?</summary>
+                    <p>Prueba el flujo de pago de punta a punta: pantalla, API y dato. Valida módulos bancarios en homologación, revisa integraciones entre servicios y deja casos y defectos trazados en Jira y QMetry.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>¿Qué herramientas y tecnologías usa?</summary>
+                    <p>Postman para APIs; Cypress, Selenium, Pytest y Jest para automatización; Oracle y PostgreSQL para validar datos; Grafana y logs para diagnosticar; Jira, QMetry, Git, GitHub Actions y Docker para el flujo de trabajo. También programa en Python, TypeScript y Go.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>¿Trabaja remoto?</summary>
+                    <p>Sí. Carlos Barrios está en Paraguay y trabaja remoto para equipos de Latinoamérica.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>¿Cómo contactar a Carlos Barrios?</summary>
+                    <p>Por email a <a href="mailto:carlosbarriosr@proton.me">carlosbarriosr@proton.me</a>, por <a href="https://www.linkedin.com/in/rodascaar/" target="_blank" rel="noopener">LinkedIn</a> o por <a href="https://wa.me/595991760305" target="_blank" rel="noopener">WhatsApp</a> al +595 991 760 305.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>¿Tiene disponibilidad para nuevos proyectos?</summary>
+                    <p>Sí, está abierto a oportunidades remotas de QA Automation, testing de APIs y automatización para equipos de Latinoamérica.</p>
+                </details>
+            </div>
+
             <!-- Contacto -->
             <div class="bento-cell cell-contact" id="contact">
                 <h2><i class="fas fa-paper-plane"></i> Conversemos</h2>
@@ -409,7 +529,7 @@
     <footer>
         <p>© 2026 Carlos Barrios — QA Automation</p>
         <p style="font-size: 0.85rem; margin-top: 0.5rem; color: rgba(248, 250, 252, 0.5);">
-            Nota: hago QA funcional y automatización. No hago testing manual suelto de checklist.
+            Actualizado: noviembre 2026 · Nota: hago QA funcional y automatización. No hago testing manual suelto de checklist.
         </p>
     </footer>
 

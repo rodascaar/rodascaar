@@ -802,6 +802,88 @@ body.js-anim .bento-cell.visible {
   text-decoration-color: var(--accent);
 }
 
+/* Datos rápidos y FAQ (GEO / featured snippets) */
+.cell-facts,
+.cell-faq {
+  grid-column: span 12;
+}
+
+.cell-facts h2,
+.cell-faq h2 {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+  color: var(--off-white);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cell-facts h2 i,
+.cell-faq h2 i {
+  color: var(--cyber-teal);
+  font-size: 1.05rem;
+}
+
+.facts-list {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+}
+
+.facts-list > div {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: baseline;
+}
+
+.facts-list dt {
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+}
+
+.facts-list dd {
+  margin: 0;
+  color: var(--off-white);
+  font-size: 0.92rem;
+}
+
+.facts-list a {
+  color: var(--off-white);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.faq-item {
+  border-top: 1px solid var(--border);
+  padding: 0.7rem 0;
+}
+
+.faq-item summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--off-white);
+}
+
+.faq-item summary:hover {
+  color: var(--accent-hover);
+}
+
+.faq-item p {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.faq-item a {
+  color: var(--off-white);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 /* Celda de Contacto - Mediana */
 .cell-contact {
   grid-column: span 12;
@@ -1052,6 +1134,8 @@ footer p {
   .cell-experience,
   .cell-skills,
   .cell-projects,
+  .cell-facts,
+  .cell-faq,
   .cell-contact,
   .cell-cv {
     grid-column: span 1;
@@ -1239,6 +1323,14 @@ footer p {
   .cell-cv {
     grid-column: span 6;
   }
+
+  .cell-facts {
+    grid-column: span 5;
+  }
+
+  .cell-faq {
+    grid-column: span 7;
+  }
 }
 
 /* Menú hamburguesa para móvil (< 768px) */
@@ -1313,6 +1405,8 @@ footer p {
   .cell-experience,
   .cell-skills,
   .cell-projects,
+  .cell-facts,
+  .cell-faq,
   .cell-contact,
   .cell-cv {
     grid-column: span 1;
