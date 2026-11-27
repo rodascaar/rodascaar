@@ -8,6 +8,10 @@
 const CHATBOT_CONFIG = {
   // URL de tu backend API - Backend desplegado en CapRover
   apiEndpoint: 'https://carlos-bot-api.site.agentyx.site/api/chat',
+
+  // Endpoint de health del backend (sin /api). Se usa para el indicador
+  // de estado del chat: online (IA) vs modo local (fallback).
+  healthEndpoint: 'https://carlos-bot-api.site.agentyx.site/health',
   
   // API key del cliente (identificador publico, NO secreto).
   // En el repo solo vive el placeholder: el deploy de GitHub Actions
@@ -231,6 +235,15 @@ class QAAssistant {
     this.createChatbotUI();
     this.attachEventListeners();
     this.checkConnection();
+
+    // Re-verificar el estado periódicamente (silencioso, sin parpadeo)
+    // para recuperar el badge si el backend vuelve a estar disponible.
+    this.connectionInterval = setInterval(() => this.checkConnection(true), 60000);
+
+    // Y al volver a la pestaña, para no mostrar un estado viejo.
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) this.checkConnection(true);
+    });
   }
 
   // Crear la UI del chatbot
@@ -285,9 +298,9 @@ class QAAssistant {
         </button>
       </div>
       
-      <div class="connection-status connected" id="connectionStatus">
-        <i class="fas fa-wifi"></i>
-        <span>Conectado</span>
+      <div class="connection-status connecting" id="connectionStatus">
+        <i class="fas fa-spinner fa-spin"></i>
+        <span>Verificando...</span>
       </div>
       
       <div class="chatbot-messages" id="chatbotMessages">
@@ -518,7 +531,7 @@ class QAAssistant {
       let response;
       let useLocal = false;
 
-      if (CHATBOT_CONFIG.mode === 'auto' || CHBOT_CONFIG.mode === 'api') {
+      if (CHATBOT_CONFIG.mode === 'auto' || CHATBOT_CONFIG.mode === 'api') {
         // Intentar usar backend API
         try {
           response = await this.callBackendAPI(message);
@@ -555,7 +568,7 @@ class QAAssistant {
       let response;
       let useLocal = false;
 
-      if (CHATBOT_CONFIG.mode === 'auto' || CHBOT_CONFIG.mode === 'api') {
+      if (CHATBOT_CONFIG.mode === 'auto' || CHATBOT_CONFIG.mode === 'api') {
         // Intentar usar backend API
         try {
           response = await this.callBackendAPI(message);
@@ -625,6 +638,9 @@ class QAAssistant {
       }
 
       const data = await response.json();
+
+      // La API respondió: el estado real es "IA conectada".
+      this.setConnectionStatus('online');
       
       // Guardar mensaje en historial con timestamp
       const timestamp = Date.now();
@@ -647,6 +663,9 @@ class QAAssistant {
     } catch (error) {
       clearTimeout(timeoutId);
       console.error('API Error:', error);
+
+      // La API falló: el chat está respondiendo en modo local.
+      this.setConnectionStatus('local');
       
       // Fallback a respuestas locales si falla la API
       return this.getLocalResponse(message);
@@ -665,33 +684,59 @@ class QAAssistant {
   }
 
   // Verificar estado de conexión
-  async checkConnection() {
+  async checkConnection(silent = false) {
     const statusEl = document.getElementById('connectionStatus');
-    
-    if (CHATBOT_CONFIG.mode === 'api') {
-      statusEl.className = 'connection-status connecting';
-      statusEl.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Conectando...</span>';
+    if (!statusEl) return;
 
-      try {
-        const response = await fetch(CHATBOT_CONFIG.apiEndpoint.replace('/chat', '/health'), {
-          method: 'GET',
-          signal: AbortSignal.timeout(5000)
-        });
-
-        if (response.ok) {
-          statusEl.className = 'connection-status connected';
-          statusEl.innerHTML = '<i class="fas fa-wifi"></i><span>Conectado</span>';
-        } else {
-          throw new Error('Connection failed');
-        }
-      } catch (error) {
-        statusEl.className = 'connection-status disconnected';
-        statusEl.innerHTML = '<i class="fas fa-exclamation-triangle"></i><span>Modo local</span>';
-      }
-    } else {
-      statusEl.className = 'connection-status connected';
-      statusEl.innerHTML = '<i class="fas fa-wifi"></i><span>Modo local</span>';
+    // En modo local no hay API que verificar.
+    if (CHATBOT_CONFIG.mode === 'local') {
+      this.setConnectionStatus('local');
+      return;
     }
+
+    if (!silent) this.setConnectionStatus('checking');
+
+    try {
+      const response = await fetch(CHATBOT_CONFIG.healthEndpoint, {
+        method: 'GET',
+        signal: AbortSignal.timeout(5000)
+      });
+
+      if (!response.ok) {
+        throw new Error(`Health check failed: ${response.status}`);
+      }
+
+      this.setConnectionStatus('online');
+    } catch (error) {
+      console.warn('Health check falló:', error);
+      this.setConnectionStatus('local');
+    }
+  }
+
+  // Actualizar el badge de estado del chat
+  // state: 'checking' | 'online' | 'local'
+  setConnectionStatus(state) {
+    const statusEl = document.getElementById('connectionStatus');
+    if (!statusEl) return;
+
+    const states = {
+      checking: {
+        className: 'connection-status connecting',
+        html: '<i class="fas fa-spinner fa-spin"></i><span>Verificando...</span>'
+      },
+      online: {
+        className: 'connection-status connected',
+        html: '<i class="fas fa-wifi"></i><span>IA conectada</span>'
+      },
+      local: {
+        className: 'connection-status disconnected',
+        html: '<i class="fas fa-exclamation-triangle"></i><span>Modo local</span>'
+      }
+    };
+
+    const config = states[state] || states.local;
+    statusEl.className = config.className;
+    statusEl.innerHTML = config.html;
   }
 
   // Scroll al final de los mensajes
