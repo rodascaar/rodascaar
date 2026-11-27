@@ -470,7 +470,7 @@ body.js-anim .bento-cell.visible {
   grid-column: span 12;
 }
 
-.cell-about h3 {
+.cell-about h2 {
   font-size: 1.25rem;
   margin-bottom: 1rem;
   color: var(--off-white);
@@ -479,7 +479,7 @@ body.js-anim .bento-cell.visible {
   gap: 0.5rem;
 }
 
-.cell-about h3 i {
+.cell-about h2 i {
   color: var(--cyber-teal);
   font-size: 1.05rem;
 }
@@ -529,7 +529,7 @@ body.js-anim .bento-cell.visible {
   grid-column: span 12;
 }
 
-.cell-experience h3 {
+.cell-experience h2 {
   font-size: 1.25rem;
   margin-bottom: 1.5rem;
   color: var(--off-white);
@@ -538,7 +538,7 @@ body.js-anim .bento-cell.visible {
   gap: 0.5rem;
 }
 
-.cell-experience h3 i {
+.cell-experience h2 i {
   color: var(--cyber-teal);
   font-size: 1.05rem;
 }
@@ -626,7 +626,7 @@ body.js-anim .bento-cell.visible {
   grid-column: span 12;
 }
 
-.cell-skills h3 {
+.cell-skills h2 {
   font-size: 1.25rem;
   margin-bottom: 1.5rem;
   color: var(--off-white);
@@ -635,7 +635,7 @@ body.js-anim .bento-cell.visible {
   gap: 0.5rem;
 }
 
-.cell-skills h3 i {
+.cell-skills h2 i {
   color: var(--cyber-teal);
   font-size: 1.05rem;
 }
@@ -697,7 +697,7 @@ body.js-anim .bento-cell.visible {
   grid-column: span 12;
 }
 
-.cell-projects h3 {
+.cell-projects h2 {
   font-size: 1.25rem;
   margin-bottom: 1.5rem;
   color: var(--off-white);
@@ -706,7 +706,7 @@ body.js-anim .bento-cell.visible {
   gap: 0.5rem;
 }
 
-.cell-projects h3 i {
+.cell-projects h2 i {
   color: var(--cyber-teal);
   font-size: 1.05rem;
 }
@@ -808,7 +808,7 @@ body.js-anim .bento-cell.visible {
   text-align: center;
 }
 
-.cell-contact h3 {
+.cell-contact h2 {
   font-size: 1.25rem;
   margin-bottom: 1rem;
   color: var(--off-white);
@@ -851,7 +851,7 @@ body.js-anim .bento-cell.visible {
   background: var(--surface);
 }
 
-.cell-cv h3 {
+.cell-cv h2 {
   font-size: 1.25rem;
   margin-bottom: 0.5rem;
   color: var(--off-white);
@@ -1364,7 +1364,7 @@ footer p {
   /* Sin span base: lo definen los breakpoints (1 en móvil, 12 en tablet, 5 en desktop).
      Un span base aquí rompería la cascada móvil. */
 }
-.cell-method h3 {
+.cell-method h2 {
   font-size: 1.25rem;
   margin-bottom: 1rem;
   color: var(--off-white);
@@ -1372,7 +1372,7 @@ footer p {
   align-items: center;
   gap: 0.5rem;
 }
-.cell-method h3 i {
+.cell-method h2 i {
   color: var(--cyber-teal);
   font-size: 1.05rem;
 }
